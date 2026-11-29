@@ -20,6 +20,18 @@ const nextConfig: NextConfig = {
         source: "/design/sena-live/:page([^.]+)",
         destination: "/design/sena-live/:page.html",
       },
+      // Claude Code Classes is its own Vercel project (claude-code-classes),
+      // built with basePath "/claude-code-classes". These two rules serve it
+      // from elijahkasujja.com/claude-code-classes: the page itself, and
+      // everything under it (its assets, video and /api/register).
+      {
+        source: "/claude-code-classes",
+        destination: "https://claude-code-classes.vercel.app/claude-code-classes",
+      },
+      {
+        source: "/claude-code-classes/:path*",
+        destination: "https://claude-code-classes.vercel.app/claude-code-classes/:path*",
+      },
     ];
   },
 };
