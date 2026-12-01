@@ -1,0 +1,101 @@
+/* The 9:16 site reel. A reel's root class sets --sr-ground, --sr-tile,
+   --sr-ink, --sr-ink-2, --sr-accent and the fonts. 450 x 800 design. */
+.sr {
+  --sr-ground: #fff;
+  --sr-tile: #f3f3f4;
+  --sr-ink: #1d1d1f;
+  --sr-ink-2: #6e6e73;
+  --sr-accent: #1d1d1f;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--sr-ground);
+  color: var(--sr-ink);
+  font-family: var(--sr-sans, var(--font-inter, system-ui));
+  -webkit-font-smoothing: antialiased;
+
+  & .sr-head { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 4px; }
+  & .sr-logo { display: block; height: 28px; width: auto; max-width: 110px; object-fit: contain; }
+  & .sr-name { font-size: 18px; line-height: 22px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+
+  & .sr-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 240px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "a a" "b c" "b d";
+    gap: 8px;
+  }
+  & .sr-tile { position: relative; overflow: hidden; border-radius: 18px; background: var(--sr-tile); }
+  & .sr-tile--a { grid-area: a; }
+  & .sr-tile--b { grid-area: b; }
+  & .sr-tile--c { grid-area: c; }
+  & .sr-tile--d { grid-area: d; }
+
+  /* a: the desktop site in a browser, bled off the right and bottom */
+  & .sr-window {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 402px;
+    height: 240px;
+    --ss-canvas: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 14px 30px -14px rgba(0, 0, 0, 0.3);
+  }
+  & .sr-window .ss-window__body { padding: 0; overflow: hidden; }
+
+  /* b: the phone, pinned from the top, running off the bottom */
+  & .sr-phone {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    margin-left: -88px;
+  }
+
+  & .sr-scroll { overflow: hidden; }
+  & .sr-scroll img { display: block; max-width: none; height: auto; will-change: transform; }
+
+  & .sr-label {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding: 12px 14px 0;
+    font-family: var(--font-inter, system-ui);
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  & .sr-label--on-image {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1d1d1f;
+    font-size: 11px;
+    line-height: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  /* d: a second page, panning */
+  & .sr-pan { position: absolute; inset: 0; }
+  & .sr-pan img { display: block; max-width: none; height: auto; will-change: transform; }
+
+  & .sr-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 22px;
+    padding: 0 4px;
+    font-family: var(--font-inter, system-ui);
+    font-size: 11px;
+    color: var(--sr-ink-2);
+  }
+  & .sr-domain { color: var(--sr-ink); font-weight: 600; font-size: 12px; }
+}

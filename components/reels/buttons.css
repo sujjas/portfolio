@@ -1,0 +1,33 @@
+/* Per-site button styling for the component tile: corner radius, the filled
+   colour where it differs from the reel accent, and the button's type. */
+.sr-kabojja { --sr-btn-radius: 4px; }
+.sr-nakasero { --sr-btn-radius: 8px; }
+.sr-nakasero .cp-btn[data-kind="primary"] { background: hsl(196 100% 46%); }
+.sr-nakasero .cp-btn[data-kind="primary"][data-hover] { background: hsl(196 100% 38%); }
+.sr-divinus { --sr-btn-radius: 999px; }
+.sr-divinus .cp-btn[data-kind="primary"] { background: #fafafa; color: #0a0a0a; }
+.sr-divinus .cp-btn[data-kind="primary"][data-hover] { background: #c9a84c; color: #0a0a0a; }
+.sr-divinus { --sr-card: #1f1f1f; }
+.sr-divinus .cp-icon { color: #fafafa; }
+.sr-divinus .cp-icon--accent { background: #c9a84c; color: #0a0a0a; }
+.sr-cassia { --sr-btn-radius: 0px; --sr-btn-weight: 500; }
+.sr-enterprise { --sr-btn-radius: 999px; }
+.sr-enterprise .cp-btn[data-kind="primary"] { background: #0d2b82; }
+.sr-enterprise .cp-icon--accent { background: #fbd80b; color: #1b2670; }
+.sr-amani { --sr-btn-radius: 999px; }
+.sr-amani .cp-btn[data-kind="text"]:last-child { color: #1273e6; }
+.sr-ugeafi { --sr-btn-radius: 6px; }
+.sr-ugeafi .cp-btn[data-kind="primary"] { background: #4fc16d; }
+.sr-gravitas { --sr-btn-radius: 8px; }
+.sr-miriam { --sr-btn-radius: 999px; --sr-btn-weight: 500; }
+.sr-everfree { --sr-btn-radius: 999px; }
+.sr-nancy { --sr-btn-radius: 999px; --sr-btn-font: var(--f-dm), system-ui; }
+.sr-myriam { --sr-btn-radius: 999px; }
+.sr-zera { --sr-btn-radius: 999px; }
+.sr-aero { --sr-btn-radius: 2px; --sr-btn-case: uppercase; --sr-btn-track: 0.06em; }
+.sr-aero .cp-btn { font-size: 11px; }
+.sr-sfw { --sr-btn-radius: 999px; }
+.sr-ayne { --sr-btn-radius: 999px; }
+.sr-ela { --sr-btn-radius: 12px; }
+.sr-ela .cp-btn[data-kind="primary"] { background: #73c3a3; color: #232929; }
+.sr-ela .cp-btn[data-kind="primary"][data-hover] { background: #5bab8b; }

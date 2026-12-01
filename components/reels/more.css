@@ -1,0 +1,59 @@
+/* Tokens and custom tiles for the eight sites in more.tsx */
+
+.sr-amani { --sr-ground: #fbf6f0; --sr-tile: #f1ebe3; --sr-ink: #0a1a2b; --sr-ink-2: #5b6878; --sr-accent: #1273e6; --sr-sans: var(--f-mona), system-ui; }
+.am-calc { position: absolute; left: 10px; right: 10px; top: 38px; bottom: 10px; display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 8px 20px -12px rgba(0,0,0,.3); }
+.am-field { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; }
+.am-field-l { color: var(--sr-ink); }
+.am-select { min-width: 38px; padding: 3px 8px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgba(10,26,43,.15); font-size: 10px; font-weight: 600; text-align: center; transition: background-color .25s ease, color .25s ease; }
+.am-select[data-on] { background: var(--sr-accent); color: #fff; box-shadow: none; }
+.am-result { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.am-pct { font-size: 26px; line-height: 28px; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.am-badge { padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; transition: background-color .3s ease, color .3s ease; }
+.am-badge[data-cat="Low"] { background: #ecfdf5; color: #047857; }
+.am-badge[data-cat="Moderate"] { background: #fffbeb; color: #b45309; }
+.am-badge[data-cat="High"] { background: #fef2f2; color: #b91c1c; }
+.am-bar { height: 8px; border-radius: 999px; background: #f4f4f5; overflow: hidden; }
+.am-bar span { display: block; height: 100%; border-radius: 999px; transition: width .7s ease, background-color .3s ease; }
+.am-bar span[data-cat="Low"] { background: #10b981; }
+.am-bar span[data-cat="Moderate"] { background: #f59e0b; }
+.am-bar span[data-cat="High"] { background: #ef4444; }
+.am-cards { position: absolute; left: 10px; right: 10px; top: 42px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.am-card { display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.am-card[data-on] { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 14px 26px -12px rgba(10,26,43,.45); }
+.am-card-img { width: 44px; height: 34px; flex: none; border-radius: 7px; background: linear-gradient(135deg, #dbe7f7, #b9cdea); transition: transform .5s ease; }
+.am-card[data-on] .am-card-img { transform: scale(1.05); }
+.am-card-t { font-size: 11.5px; font-weight: 600; color: var(--sr-ink); }
+
+.sr-ugeafi { --sr-ground: #ffffff; --sr-tile: #f6f7fb; --sr-ink: #1c1f8f; --sr-ink-2: #5a5e86; --sr-accent: #1c1f8f; --sr-sans: var(--f-inter), system-ui; }
+.sr-ugeafi .tp-lang-title { color: #1c1f8f; font-size: 13px; line-height: 16px; }
+.sr-ugeafi .tp-lang-body { display: inline-block; align-self: flex-start; padding: 5px 10px; border-radius: 6px; background: #1c1f8f; color: #fff; font-size: 10px; }
+.xm-ugeafi .xm-bar { gap: 10px; font-size: 10px; font-weight: 500; }
+.xm-u-donate { margin-left: auto; padding: 4px 9px; border-radius: 6px; background: #4fc16d; color: #fff; font-size: 10px; font-weight: 600; }
+
+.sr-gravitas { --sr-ground: #ffffff; --sr-tile: #f5f5f5; --sr-ink: #181818; --sr-ink-2: #6b6b6b; --sr-accent: #be141b; }
+.sr-gravitas .tp-rotate-h { font-size: 24px; line-height: 28px; font-weight: 600; letter-spacing: -.02em; }
+.sr-gravitas .tp-rotate-line { font-style: normal; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: -.02em; color: #9a9a9a; }
+
+.sr-miriam { --sr-ground: #fafaf7; --sr-tile: #efece4; --sr-ink: #1a1a1a; --sr-ink-2: #6b6b6b; --sr-accent: #1a1a1a; --sr-sans: var(--f-geist), system-ui; --sr-ovl: #0d0d0d; --sr-ovl-ink: #fafaf7; }
+.mw-tabs { position: absolute; left: 10px; right: 10px; top: 38px; bottom: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); overflow: hidden; }
+.mw-tabbar { position: relative; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px; padding-bottom: 6px; box-shadow: inset 0 -1px 0 rgba(0,0,0,.08); }
+.mw-tab { font-size: 10.5px; color: var(--sr-ink-2); transition: color .3s ease; }
+.mw-tab[data-on] { color: var(--sr-ink); font-weight: 600; }
+.mw-underline { position: absolute; bottom: 0; left: 0; height: 1px; width: 18px; background: var(--sr-ink); transform: translateX(calc(var(--t) * 30px)); transition: transform .35s ease, width .35s ease; }
+.mw-list { display: flex; flex-direction: column; }
+.mw-row { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; box-shadow: inset 0 -1px 0 rgba(0,0,0,.06); font-size: 11px; font-weight: 600; }
+.mw-read { font-size: 9px; font-weight: 400; color: var(--sr-ink-2); }
+.mw-foot { font-family: var(--f-geist), system-ui; font-size: 9px; letter-spacing: .02em; opacity: .7; }
+.sr-miriam .tp-ovl-item { font-family: var(--f-geist), system-ui; font-size: 17px; font-weight: 500; }
+
+.sr-everfree { --sr-ground: #ffffff; --sr-tile: #ebeae2; --sr-ink: #1c1b1c; --sr-ink-2: #6b6a64; --sr-accent: #ef775e; --sr-on-accent: #1c1b1c; --sr-sans: var(--f-figtree), system-ui; --sr-serif: var(--f-sserif), Georgia, serif; --sr-ovl: #ebeae2; }
+.ef-script { font-family: var(--f-script), cursive; font-size: 30px; line-height: 1; display: inline-block; transform: rotate(-4deg); color: var(--sr-ink); }
+
+.sr-nancy { --sr-ground: #f7f7f4; --sr-tile: #efeae4; --sr-ink: #4b1911; --sr-ink-2: #7a5a52; --sr-accent: #70251a; --sr-sans: var(--f-dm), system-ui; --sr-serif: var(--f-news), Georgia, serif; --sr-card-dark: #2a1f23; --sr-rotate-ink: #f7f1ea; --sr-rotate-accent: #d8b6a4; }
+.sr-nancy .tp-rotate-h { font-size: 17px; line-height: 21px; }
+
+.sr-myriam { --sr-ground: #f6efe1; --sr-tile: #ece2cd; --sr-ink: #241b2d; --sr-ink-2: #6e6273; --sr-accent: #e23b26; --sr-sans: Inter, system-ui; --sr-serif: var(--f-fraunces), Georgia, serif; --sr-card: #fbf7ee; }
+.sr-myriam .sr-name { font-family: var(--f-fraunces), Georgia, serif; font-weight: 500; font-size: 20px; }
+
+.sr-zera { --sr-ground: #f9f7f3; --sr-tile: #ece9e0; --sr-ink: #0c2a1c; --sr-ink-2: #55685d; --sr-accent: #a5c540; --sr-on-accent: #0c2a1c; --sr-panel: #017949; --sr-sans: var(--f-isans), system-ui; --sr-serif: var(--f-iserif), Georgia, serif; }
+.sr-zera .sr-name { font-family: var(--f-iserif), Georgia, serif; font-weight: 400; font-size: 21px; }

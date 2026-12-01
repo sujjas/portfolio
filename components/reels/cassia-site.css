@@ -1,0 +1,54 @@
+.sr-cassia {
+  --sr-ground: #faf8f5;
+  --sr-tile: #f1ece6;
+  --sr-ink: #1f1a17;
+  --sr-ink-2: #6f6862;
+  --sr-accent: #7d1619;
+  --sr-sans: var(--cl-sans), system-ui, sans-serif;
+
+  & .sr-tile--c .sr-label { font-family: var(--cl-serif), Georgia, serif; font-weight: 500; font-size: 15px; }
+
+  & .cs-book {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    top: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 8px 10px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 20px -12px rgba(60, 20, 10, 0.3);
+  }
+  & .cs-cal { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 3px; }
+  & .cs-dow { display: grid; place-items: center; height: 14px; font-size: 9px; color: #a39b94; }
+  & .cs-day { position: relative; display: grid; place-items: center; height: 24px; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  & .cs-day::before {
+    content: "";
+    position: absolute;
+    inset: 2px 0;
+    background: #f6e6e6;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  & .cs-day[data-band]::before { opacity: 1; }
+  & .cs-day[data-start]::before { left: 50%; }
+  & .cs-day[data-end]::before { right: 50%; }
+  & .cs-day span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  & .cs-day[data-cap] span { background: var(--sr-accent); color: #fff; font-weight: 600; }
+  & .cs-day[data-full] span { color: #c4bdb6; text-decoration: line-through; }
+  & .cs-sum { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+  & .cs-total { position: relative; padding-left: 9px; font-size: 22px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  & .cs-cur { position: absolute; left: 0; top: 2px; font-size: 11px; color: var(--sr-ink-2); }
+  & .cs-nights { font-size: 11px; color: var(--sr-ink-2); }
+}

@@ -1,0 +1,158 @@
+/* The shared 9:16 reel frame. Each reel's root class sets:
+   --reel-ground, --reel-tile, --reel-ink, --reel-ink-2, --reel-brand,
+   --reel-brand-ink, --reel-alt, --reel-alt-ink, and the fonts. */
+.reel {
+  --reel-ground: #fff;
+  --reel-tile: #f3f3f4;
+  --reel-ink: #1d1d1f;
+  --reel-ink-2: #6e6e73;
+  --reel-brand: #1d1d1f;
+  --reel-brand-ink: #fff;
+  --reel-alt: #1d1d1f;
+  --reel-alt-ink: #fff;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 16px;
+  background: var(--reel-ground);
+  color: var(--reel-ink);
+  font-family: var(--reel-sans, var(--font-inter, system-ui));
+  -webkit-font-smoothing: antialiased;
+
+  & .reel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 4px;
+  }
+  & .reel-logo {
+    display: block;
+    height: 26px;
+    width: auto;
+    max-width: 90px;
+    object-fit: contain;
+  }
+  & .reel-names { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  & .reel-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  & .reel-eyebrow {
+    font-family: var(--font-geist-mono, ui-monospace, monospace);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--reel-ink-2);
+  }
+
+  & .reel-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 300px 172px minmax(0, 1fr);
+    grid-template-areas: "a a" "b b" "c d";
+    gap: 8px;
+  }
+  & .reel-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--reel-tile);
+  }
+  & .reel-tile--a { grid-area: a; }
+  & .reel-tile--b { grid-area: b; }
+  & .reel-tile--c { grid-area: c; }
+  & .reel-tile--d { grid-area: d; }
+  & .reel-tile[data-tone="brand"] { background: var(--reel-brand); color: var(--reel-brand-ink); }
+  & .reel-tile[data-tone="alt"] { background: var(--reel-alt); color: var(--reel-alt-ink); }
+
+  & .reel-title {
+    position: relative;
+    z-index: 3;
+    display: block;
+    padding: 14px 16px 0;
+    font-family: var(--font-inter, system-ui);
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  & .reel-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 22px;
+    padding: 0 4px;
+    font-family: var(--font-inter, system-ui);
+    font-size: 11px;
+    color: var(--reel-ink-2);
+  }
+  & .reel-domain { color: var(--reel-ink); font-weight: 500; }
+
+  /* ---- A stat: lead, one big number, label ---- */
+  & .reel-stat {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px 16px;
+  }
+  & .reel-stat-lead { font-family: var(--font-inter, system-ui); font-size: 15px; line-height: 20px; font-weight: 600; }
+  & .reel-stat-number {
+    margin-top: auto;
+    font-size: 54px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  & .reel-stat-unit { font-size: 28px; letter-spacing: -0.02em; }
+  & .reel-stat-label {
+    margin-top: 8px;
+    font-family: var(--font-inter, system-ui);
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.75;
+  }
+
+  /* ---- A statement: one sentence in large type ---- */
+  & .reel-statement {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 14px 16px 16px;
+  }
+  & .reel-statement-big {
+    font-family: var(--reel-display, var(--font-inter, system-ui));
+    font-size: 26px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  & .reel-statement-small {
+    font-family: var(--font-inter, system-ui);
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.72;
+  }
+}
+
+@keyframes reel-press {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}

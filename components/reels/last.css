@@ -1,0 +1,47 @@
+.sr-aero { --sr-ground: #f8f3f0; --sr-tile: #efe7e1; --sr-ink: #1c1c1c; --sr-ink-2: #6b625b; --sr-accent: #0f1729; --sr-sans: var(--f-barlow), system-ui; }
+.sr-aero .sr-name { font-family: var(--f-corm), Georgia, serif; font-size: 22px; font-weight: 600; }
+.xm-aero .xm-bar { gap: 10px; font-size: 10px; font-weight: 500; }
+.xm-aero-quote { margin-left: auto; padding: 4px 9px; border-radius: 4px; background: #0f1729; color: #fff; font-size: 9.5px; font-weight: 600; }
+
+.sr-sfw { --sr-ground: #f9f8f8; --sr-tile: #eef0e8; --sr-ink: #1e1e1e; --sr-ink-2: #444; --sr-accent: #7ea939; --sr-sans: Inter, system-ui; }
+.sr-sfw .sr-name { font-family: var(--f-quick), system-ui; font-weight: 700; }
+.xm-sfw .xm-bar { gap: 10px; font-size: 10px; font-weight: 500; }
+.xm-sfw-donate { margin-left: auto; padding: 4px 9px; border-radius: 999px; background: #7ea939; color: #fff; font-size: 9.5px; font-weight: 600; }
+
+.sr-ayne { --sr-ground: #ffffff; --sr-tile: #f1f5ec; --sr-ink: #000; --sr-ink-2: #555; --sr-accent: #80c342; --sr-sans: Inter, system-ui; }
+.sr-ayne .sr-name { font-family: var(--f-sora), system-ui; font-weight: 700; }
+.xm-ayne .xm-bar { gap: 10px; font-size: 10px; font-weight: 500; }
+
+.sr-ela { --sr-ground: #f8f9f8; --sr-tile: #eef1ef; --sr-ink: #232929; --sr-ink-2: #62716d; --sr-accent: #3f8f70; --sr-sans: var(--f-gab), system-ui; }
+.sr-ela .sr-name { font-family: var(--f-hanken), system-ui; font-weight: 600; }
+
+/* product cards */
+.lp-cards { position: absolute; left: 10px; right: 10px; top: 40px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; }
+.lp-card { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-rows: auto auto; gap: 2px 8px; padding: 7px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.lp-card[data-on] { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 12px 22px -12px rgba(0,0,0,.4); }
+.lp-card-img { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, var(--sr-tile), #d9ddd3); }
+.lp-card-text { display: flex; flex-direction: column; min-width: 0; }
+.lp-card-t { font-size: 10.5px; line-height: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-card-p { font-size: 9.5px; color: var(--sr-ink-2); }
+.lp-card-cta { justify-self: start; padding: 2px 8px; border-radius: 999px; font-size: 9px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.lp-card[data-on] .lp-card-cta { background: var(--sr-accent); color: #fff; box-shadow: none; }
+
+/* form tabs */
+.lp-form { position: absolute; left: 10px; right: 10px; top: 38px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+.lp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px; }
+.lp-tab { display: grid; place-items: center; height: 24px; border-radius: 6px; font-size: 9.5px; font-weight: 600; color: var(--sr-ink-2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.lp-tab[data-on] { background: var(--sr-accent); color: #fff; box-shadow: none; }
+.lp-field { padding: 7px 9px; border-radius: 6px; background: #f8f3f0; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); font-size: 10px; color: var(--sr-ink-2); }
+
+/* sidebar */
+.lp-side { position: absolute; left: 10px; right: 10px; top: 38px; bottom: 10px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.05); }
+.lp-side-burger { position: absolute; z-index: 3; top: 8px; left: 10px; font-size: 14px; color: var(--sr-ink); }
+.lp-side-panel { position: absolute; top: 0; bottom: 0; left: 0; width: 75%; display: flex; flex-direction: column; gap: 3px; padding: 36px 10px 10px; background: #eef1ef; box-shadow: 1px 0 0 rgba(0,0,0,.06); transform: translateX(-100%); transition: transform .45s cubic-bezier(.32,.72,0,1); }
+.lp-side[data-open] .lp-side-panel { transform: none; }
+.lp-side-item { padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 500; opacity: 0; transform: translateX(-8px); transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1); }
+.lp-side[data-open] .lp-side-item { opacity: 1; transform: none; transition-delay: calc(.15s + var(--i) * .05s); }
+.lp-side-item:first-child { background: #fff; }
+/* Logos that already carry the name show alone; Aerocruise's file is mostly padding */
+.sr-aero .sr-logo { display: none; }
+.sr-ayne .sr-name, .sr-ela .sr-name { display: none; }
+.sr-ayne .sr-logo, .sr-ela .sr-logo { height: 30px; max-width: 140px; }

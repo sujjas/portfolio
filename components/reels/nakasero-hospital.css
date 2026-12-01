@@ -1,0 +1,151 @@
+.rl-nh {
+  --reel-ground: #ffffff;
+  --reel-tile: #eef3f9;
+  --reel-ink: #0b1a33;
+  --reel-ink-2: #5b6b82;
+  --navy: hsl(216 100% 22%);
+  --accent: hsl(196 100% 46%);
+  --reel-brand: hsl(216 100% 22%);
+  --reel-brand-ink: #fff;
+
+  & .reel-stat-unit { color: var(--accent); font-size: 40px; }
+  & .reel-stat-lead { font-size: 14px; line-height: 19px; }
+
+  /* a: tabs and their panel */
+  & .nh-care {
+    position: absolute;
+    top: 46px;
+    left: 16px;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 12px;
+  }
+  & .nh-tabs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  & .nh-tab-thumb {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 58px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(11, 26, 51, 0.08), inset 0 0 0 1px rgba(11, 26, 51, 0.06);
+    transform: translateY(calc(var(--t) * 62px));
+    transition: transform 0.45s cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  & .nh-tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 58px;
+    padding: 0 12px;
+    border-left: 3px solid transparent;
+  }
+  & .nh-tab-t { font-size: 14px; line-height: 18px; font-weight: 600; color: var(--reel-ink-2); transition: color 0.3s ease; }
+  & .nh-tab[data-on] .nh-tab-t { color: var(--navy); }
+  & .nh-tab-s { font-size: 10px; line-height: 13px; color: var(--reel-ink-2); }
+  & .nh-panel {
+    border-radius: 12px 0 0 0;
+    background: var(--navy);
+    color: #fff;
+    padding: 16px 16px 0;
+  }
+  & .nh-swap { display: block; width: 196px; }
+  & .nh-panel-inner { display: flex; flex-direction: column; gap: 14px; width: 196px; }
+  & .nh-panel-title { font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  & .nh-chips { display: flex; flex-direction: column; gap: 6px; }
+  & .nh-chip {
+    align-self: flex-start;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  /* b: the helper bar */
+  & .nh-helper {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 26px -12px rgba(11, 26, 51, 0.3), inset 0 0 0 1px rgba(11, 26, 51, 0.05);
+  }
+  & .nh-helper-q { font-size: 14px; font-weight: 600; }
+  & .nh-helper-fields { display: grid; grid-template-columns: 1fr 1.25fr auto; gap: 10px; align-items: end; }
+  & .nh-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  & .nh-field-l { font-size: 10px; color: var(--reel-ink-2); }
+  & .nh-field-v { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  & .nh-find {
+    display: grid;
+    place-items: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+  & .nh-find[data-hover] { background: hsl(216 100% 16%); }
+  & .nh-find[data-on] { animation: reel-press 0.36s ease-out; }
+
+  /* d: the booking card */
+  & .nh-book {
+    position: absolute;
+    top: 40px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  & .nh-book-dr { font-size: 12px; color: var(--reel-ink-2); }
+  & .nh-book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  & .nh-book-col { display: flex; flex-direction: column; gap: 4px; }
+  & .nh-book-day { font-size: 11px; font-weight: 600; text-align: center; }
+  & .nh-slot {
+    display: grid;
+    place-items: center;
+    height: 22px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(11, 26, 51, 0.1);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: var(--navy);
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  & .nh-slot[data-booked] { background: transparent; color: #a6b0bf; font-weight: 500; box-shadow: none; text-decoration: line-through; }
+  & .nh-slot[data-hover] { background: hsl(196 100% 95%); }
+  & .nh-slot[data-on] { background: var(--accent); color: #fff; box-shadow: none; }
+  & .nh-continue {
+    display: grid;
+    place-items: center;
+    height: 30px;
+    border-radius: 999px;
+    background: #c9d3e1;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+  }
+  & .nh-continue[data-on] { background: var(--navy); }
+}

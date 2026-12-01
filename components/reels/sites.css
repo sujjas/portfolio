@@ -1,0 +1,189 @@
+/* Tokens and detail tiles for the Kabojja, Nakasero, Divinus and Enterprise
+   site reels. The frame is site-reel.css. */
+
+/* ---- Kabojja ---- */
+.sr-kabojja {
+  --sr-ground: #fdf7f3;
+  --sr-tile: #f2ece8;
+  --sr-ink: #1b1816;
+  --sr-ink-2: #54504d;
+  --sr-accent: #800020;
+  --sr-sans: var(--kb-sans), system-ui, sans-serif;
+
+  & .sr-name { font-size: 16px; }
+  & .kb-mini {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 38px;
+    bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 20px -12px rgba(60, 10, 20, 0.3);
+  }
+  & .kb-mini-step { display: flex; align-items: center; gap: 9px; }
+  & .kb-mini-mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px #e8e1dc;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--sr-ink-2);
+  }
+  & .kb-mini-mark .ss-check { --ss-success: var(--sr-accent); --ss-accent: var(--sr-accent); }
+  & .kb-mini-step[data-done] .kb-mini-mark { box-shadow: none; }
+  & .kb-mini-label { font-size: 11.5px; line-height: 15px; color: var(--sr-ink-2); transition: color 0.3s ease; }
+  & .kb-mini-step[data-done] .kb-mini-label { color: var(--sr-ink); font-weight: 500; }
+}
+
+/* ---- Nakasero ---- */
+.sr-nakasero {
+  --sr-ground: #ffffff;
+  --sr-tile: #eef3f9;
+  --sr-ink: #0b1a33;
+  --sr-ink-2: #5b6b82;
+  --sr-accent: hsl(216 100% 22%);
+
+  & .nh-mini { position: absolute; left: 10px; right: 0; top: 38px; bottom: 0; display: flex; flex-direction: column; gap: 8px; }
+  & .nh-mini-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-right: 10px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(11, 26, 51, 0.08);
+  }
+  & .nh-mini-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: 8px;
+    background: var(--sr-accent);
+    transform: translateX(calc(var(--t) * 100%));
+    transition: transform 0.45s cubic-bezier(0.45, 0, 0.1, 1);
+  }
+  & .nh-mini-tab {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 30px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--sr-ink-2);
+    transition: color 0.3s ease;
+  }
+  & .nh-mini-tab[data-on] { color: #fff; }
+  & .nh-mini-panel {
+    flex: 1;
+    padding: 12px 12px 0;
+    border-radius: 12px 0 0 0;
+    background: var(--sr-accent);
+    color: #fff;
+  }
+  & .nh-mini-swap { display: block; width: 170px; }
+  & .nh-mini-inner { display: flex; flex-direction: column; gap: 6px; width: 170px; }
+  & .nh-mini-title { font-size: 13px; line-height: 17px; font-weight: 600; margin-bottom: 2px; }
+  & .nh-mini-chip {
+    align-self: flex-start;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 10px;
+    line-height: 14px;
+  }
+}
+
+/* ---- Divinus ---- */
+.sr-divinus {
+  --sr-ground: #0a0a0a;
+  --sr-tile: #161616;
+  --sr-ink: #fafafa;
+  --sr-ink-2: #a3a3a3;
+  --sr-accent: #c9a84c;
+
+  & .sr-window { --ss-canvas: #0a0a0a; }
+  & .dv-mini { position: absolute; left: 12px; right: 0; top: 40px; bottom: 0; }
+  & .dv-mini-row {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    padding-right: 12px;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0.45;
+    transition: opacity 0.3s ease;
+  }
+  & .dv-mini-row[data-on] { opacity: 1; }
+  & .dv-mini-card {
+    position: absolute;
+    top: -6px;
+    right: 10px;
+    width: 96px;
+    height: 54px;
+    border-radius: 10px;
+    background: radial-gradient(120% 90% at 20% 0%, #2c2c2c, #121212 70%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 14px 24px -12px rgba(0, 0, 0, 0.9);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & .dv-mini-inner { display: flex; flex-direction: column; gap: 4px; padding: 7px 9px; }
+  & .dv-mini-tag { font-family: var(--font-geist-mono, ui-monospace, monospace); font-size: 7.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-accent); white-space: nowrap; }
+  & .dv-mini-status { align-self: flex-start; padding: 1px 6px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font-size: 8px; line-height: 12px; color: var(--sr-ink-2); white-space: nowrap; }
+  & .dv-mini-status[data-active] { color: var(--sr-accent); box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.45); }
+  & .sr-logo { display: none; }
+  & .dv-mini-n { font-family: var(--font-geist-mono, ui-monospace, monospace); font-size: 9px; color: var(--sr-accent); margin-right: 8px; }
+  & .dv-mini-name { font-size: 10px; line-height: 13px; font-weight: 600; color: var(--sr-ink); }
+}
+
+/* ---- Enterprise Uganda ---- */
+.sr-enterprise {
+  --sr-ground: #ffffff;
+  --sr-tile: #f2f3f7;
+  --sr-ink: #0a0a0a;
+  --sr-ink-2: #5a5a5a;
+  --sr-accent: #1b2670;
+
+  & .eu-mini { position: absolute; inset: 34px 0 0 0; }
+  & .eu-mini-map { position: absolute; top: 4px; left: 50%; width: 150px; margin-left: -75px; height: auto; overflow: visible; }
+  & .eu-mini-map path { fill: #c5cae0; stroke: #fff; stroke-width: 5; transition: fill 0.3s ease; }
+  & .eu-mini-map path[data-active] { fill: #1a237e; }
+  & .eu-mini-label {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 14px -8px rgba(30, 30, 60, 0.3);
+  }
+  & .eu-mini-text { display: flex; flex-direction: column; gap: 1px; }
+  & .eu-mini-region { font-size: 12px; line-height: 16px; font-weight: 600; color: #0d2b82; }
+  & .eu-mini-person { font-size: 10.5px; line-height: 14px; color: var(--sr-ink-2); }
+}
+
+/* ---- Bars for the dropdown interactions ---- */
+.xm-cassia .xm-bar { gap: 10px; }
+.xm-cassia-book { margin-left: auto; padding: 4px 8px; border: 1px solid var(--sr-accent); border-radius: 4px; font-size: 10px; color: var(--sr-accent); }
+.xm-cassia .xm-burger { margin-left: 0; color: var(--sr-ink); }
+.xm-kabojja .xm-bar { gap: 10px; font-size: 10px; font-weight: 500; }
+.xm-k-link { color: var(--sr-ink-2); white-space: nowrap; transition: color 0.2s ease; }
+.xm-k-link[data-on] { color: var(--sr-accent); font-weight: 600; }
+.xm-nakasero .xm-bar { justify-content: space-between; color: var(--sr-accent); }
+.xm-n-emergency { font-size: 9.5px; color: #d32f2f; }

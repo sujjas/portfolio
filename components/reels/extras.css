@@ -1,0 +1,195 @@
+/* Second interactions for the site reels (transitions only). Colours come
+   from the reel root: --sr-ink, --sr-ink-2, --sr-accent, --sr-tile. */
+
+/* ---- Dropdown: a bar and a panel that opens under it ---- */
+.xm {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 38px;
+  bottom: 10px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 20px -12px rgba(0, 0, 0, 0.3);
+}
+.xm-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  background: #fff;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sr-ink);
+}
+.xm-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background: #fff;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.xm[data-open] .xm-panel { clip-path: inset(0 0 0 0); }
+.xm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sr-ink);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, color 0.18s ease;
+}
+.xm[data-open] .xm-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.12s + var(--i) * 0.05s), calc(0.12s + var(--i) * 0.05s), 0s, 0s;
+}
+.xm-item[data-hover] { background: var(--sr-accent); color: #fff; }
+.xm-arrow { opacity: 0; transform: translateX(-4px); transition: opacity 0.18s ease, transform 0.18s ease; }
+.xm-item[data-hover] .xm-arrow { opacity: 1; transform: none; }
+
+.xm-burger { position: relative; display: block; width: 16px; height: 12px; margin-left: auto; }
+.xm-burger i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.6px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+}
+.xm-burger i:nth-child(1) { top: 0; }
+.xm-burger i:nth-child(2) { top: 5px; }
+.xm-burger i:nth-child(3) { top: 10px; }
+.xm-burger[data-open] i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+.xm-burger[data-open] i:nth-child(2) { opacity: 0; }
+.xm-burger[data-open] i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+
+/* ---- Divinus: staggered menu ---- */
+.xs {
+  position: absolute;
+  left: 10px;
+  right: 0;
+  top: 38px;
+  bottom: 0;
+  overflow: hidden;
+  border-radius: 12px 0 0 0;
+  background: #0a0a0a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+}
+.xs-bar {
+  position: absolute;
+  z-index: 3;
+  top: 10px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.xs-plus { display: inline-block; font-size: 14px; line-height: 1; transition: transform 0.32s ease; }
+.xs[data-open] .xs-plus { transform: rotate(45deg); }
+.xs-pre,
+.xs-panel { position: absolute; top: 0; right: 0; bottom: 0; width: 82%; transform: translateX(100%); }
+.xs-pre { z-index: 1; background: #1f1f1f; transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1); }
+.xs-panel {
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 34px 12px 0;
+  box-sizing: border-box;
+  background: #0a0a0a;
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1) 0.05s;
+}
+.xs[data-open] .xs-pre,
+.xs[data-open] .xs-panel { transform: none; }
+.xs-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(140%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  transition-delay: calc(0.28s + var(--i) * 0.06s);
+}
+.xs[data-open] .xs-item { opacity: 1; transform: none; }
+.xs[data-open] .xs-item[data-dim] { opacity: 0.45; transition-delay: 0s; }
+.xs-item[data-current] { color: #c9a84c; }
+.xs-num { font-family: var(--font-geist-mono, ui-monospace, monospace); font-size: 8px; color: #c9a84c; }
+
+/* ---- Enterprise Uganda: celebrate ---- */
+.xc {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 38px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  background: #f5c500;
+  color: #1b2670;
+  box-shadow: 0 8px 20px -12px rgba(120, 90, 0, 0.5);
+}
+.xc-since { font-size: 9.5px; font-weight: 500; }
+.xc-count { display: flex; gap: 12px; }
+.xc-col { display: flex; flex-direction: column; align-items: center; }
+.xc-n { font-size: 28px; line-height: 30px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.xc-l { font-size: 7.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+.xc-btn {
+  position: relative;
+  margin-top: 6px;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #1b2670;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.xc-btn[data-hover] { background: #0f1850; }
+.xc-btn[data-on] { transform: scale(0.97); }
+.xc-confetti { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.xc-piece { position: absolute; left: 0; top: 0; opacity: 0; transform: translate(0, 0) rotate(0deg); }
+.xc-piece i { display: block; transform: translateY(0); }
+.xc-btn[data-on] .xc-piece {
+  opacity: 1;
+  transform: translate(var(--x), var(--y)) rotate(var(--rot));
+  transition: transform 1.6s cubic-bezier(0.5, 0, 0.9, 0.55) var(--d), opacity 0.1s linear var(--d);
+}
+.xc-btn[data-on] .xc-piece i { transform: translateY(-150px); transition: transform 0.7s cubic-bezier(0.15, 0.6, 0.35, 1) var(--d); }
+.xc-btn[data-gone] .xc-piece { opacity: 0; transition: opacity 0.4s ease; }
+.xm-item[data-sub] { height: 40px; }
+.xm-item-two { display: flex; flex-direction: column; gap: 1px; }
+.xm-item-sub { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; font-weight: 400; font-style: italic; opacity: 0.75; }

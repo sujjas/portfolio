@@ -1,0 +1,1 @@
+export const reelSlugs = ["kabojja", "nakasero-hospital", "divinus", "cassia-lodge", "enterprise-uganda", "amani", "ugeafi", "gravitas-leadership-institute", "watsemba-miriam", "everfree-uganda", "nancy-kacungira", "myriam-sidibe", "zera", "aerocruise", "space-for-wildlife", "ayne", "withela"];
